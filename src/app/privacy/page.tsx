@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 // ВНИМАНИЕ:Перед публикацией заполните поля в квадратных скобках
 // и согласуйте текст с юристом (152-ФЗ, уведомление Роскомнадзора, локализация данных).
 const OPERATOR = "Уринбоев Фирдавс Олим Угли";
-const CONTACT_EMAIL = "davscode@davscode.iam.gserviceaccount.com";
+const CONTACT_EMAIL = "urinboevfirdavs27@gmail.com";
 
 export default function PrivacyPage() {
   return (
