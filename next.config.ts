@@ -9,6 +9,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Разрешаем браузеру, который открывает dev-сайт через этот локальный адрес,
+  // загружать клиентские dev-ресурсы Next.js (включая HMR).
+  allowedDevOrigins: ["172.19.0.1"],
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -15,12 +15,17 @@ function fail(code: ErrorCode, message: string, status: number, fields?: Record<
   return NextResponse.json({ ok: false, code, message, ...(fields ? { fields } : {}) }, { status });
 }
 
-function allowedOrigin(origin: string | null): boolean {
+function allowedOrigin(origin: string | null, host: string | null): boolean {
   if (!origin) return false;
   const allowed = new Set([new URL(site.url).origin]);
   if (process.env.NODE_ENV !== "production") {
-    allowed.add("http://localhost:3000");
-    allowed.add("http://127.0.0.1:3000");
+    // Локально сервер может подняться на любом порту (3000 занят → 3001) или открываться по IP сети.
+    try {
+      const o = new URL(origin);
+      if (["localhost", "127.0.0.1"].includes(o.hostname) || o.host === host) return true;
+    } catch {
+      return false;
+    }
   }
   // Превью-деплои Vercel проверяем по собственному адресу деплоя.
   if (process.env.VERCEL_URL) allowed.add(`https://${process.env.VERCEL_URL}`);
@@ -28,7 +33,7 @@ function allowedOrigin(origin: string | null): boolean {
 }
 
 export async function POST(req: Request) {
-  if (!allowedOrigin(req.headers.get("origin"))) {
+  if (!allowedOrigin(req.headers.get("origin"), req.headers.get("host"))) {
     return fail("BAD_ORIGIN", "Запрос отклонён.", 403);
   }
   if (!(req.headers.get("content-type") ?? "").includes("application/json")) {

@@ -61,7 +61,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${unbounded.variable} ${manrope.variable} ${cormorant.variable} ${jetbrains.variable}`}>
+    <html lang="ru" className={`${unbounded.variable} ${manrope.variable} ${cormorant.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body>
         <a href="#main" className="skip-link">
           Перейти к содержанию

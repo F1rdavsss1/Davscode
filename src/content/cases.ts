@@ -2,20 +2,29 @@
 // на сайте они подписываются как «Концепт · не реальный заказ».
 // Для концептов не указываем выдуманных метрик: только реализованную функциональность.
 
-export type CaseKind = "site" | "bot" | "automation";
-export type CoverVariant = "flora" | "dent" | "report";
+export type CaseKind = "site" | "bot" | "automation" | "portal";
+export type CoverVariant = "flora" | "dent" | "report" | "journey" | "dcs";
+export type CaseImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+};
 
 export type CaseStudy = {
   slug: string;
   kind: CaseKind;
   concept: boolean;
+  status?: "Личный проект" | "Учебный проект";
   title: string;
   name: string;
   summary: string;
   task: string;
   done: string;
   cover: CoverVariant;
-  meta: { type: string; duration: string; audience: string; year: number };
+  image?: CaseImage;
+  meta: { type: string; duration: string; audience: string; year: number | "—" };
   problem: string;
   audience: string;
   solution: string;
@@ -31,9 +40,79 @@ export const CASE_KIND_LABELS: Record<CaseKind, string> = {
   site: "Сайт",
   bot: "Бот",
   automation: "Автоматизация",
+  portal: "Веб-портал",
 };
 
 export const cases: CaseStudy[] = [
+  {
+    slug: "developer-journey",
+    kind: "site",
+    concept: false,
+    status: "Личный проект",
+    title: "Портфолио DavsCode",
+    name: "страница пути разработчика",
+    summary: "Визуальная хронология развития: от первых шагов в HTML и CSS до fullstack-проектов.",
+    task: "показать этапы обучения и текущий фокус в разработке.",
+    done: "таймлайн с ключевыми навыками и проектами за 2023–2026 годы.",
+    cover: "journey",
+    image: {
+      src: "/cases/developer-journey.png",
+      alt: "Раздел портфолио «Как мы росли»: временная шкала обучения разработке с 2023 по 2026 год.",
+      width: 1917,
+      height: 1040,
+      objectPosition: "38% center",
+    },
+    meta: { type: "Портфолио", duration: "Не указан", audience: "Заказчики и работодатели", year: 2026 },
+    problem: "Навыки и этапы развития легче оценить, когда они собраны в последовательную и короткую историю.",
+    audience: "Заказчики и работодатели, которым важно быстро понять направление и опыт разработчика.",
+    solution: "Таймлайн показывает отдельные этапы по годам: первые основы, JavaScript и боты, TypeScript и React, затем fullstack и командные проекты.",
+    quote: "Путь в разработке — коротко и по годам.",
+    features: [
+      "Временная шкала с 2023 по 2026 год",
+      "Краткое описание ключевых навыков каждого этапа",
+      "Отдельный акцент на текущем фокусе",
+      "Декоративный фон со звёздной сеткой",
+    ],
+    stack: [],
+    screens: [],
+    result: "Личный проект. На одном экране показана последовательность этапов и текущий фокус; бизнес-метрики для страницы не заявлены.",
+    limitations: "Таймлайн нужно обновлять по мере появления новых проектов и навыков.",
+  },
+  {
+    slug: "dcs-passenger-registration",
+    kind: "portal",
+    concept: false,
+    status: "Учебный проект",
+    title: "DCS — портал регистрации",
+    name: "учебный интерфейс для агентов стойки регистрации",
+    summary: "Пошаговая навигация по регистрации пассажиров: документы, багаж, место, посадочный талон и сквозной маршрут.",
+    task: "собрать инструкции и справочные материалы в одном учебном интерфейсе.",
+    done: "боковая навигация по этапам, карточки процессов и справочник кодов и типичных ошибок.",
+    cover: "dcs",
+    image: {
+      src: "/cases/dcs-passenger-registration.png",
+      alt: "Главная учебного портала DCS для регистрации пассажиров авиакомпании «Пулково»: этапы процесса и справочные разделы.",
+      width: 1914,
+      height: 1200,
+      objectPosition: "center",
+    },
+    meta: { type: "Веб-портал", duration: "Не указан", audience: "Обучающиеся агенты регистрации", year: "—" },
+    problem: "Для освоения процедуры регистрации нужно последовательно изучить несколько этапов и быстро находить справочные правила.",
+    audience: "Агенты стойки регистрации, изучающие порядок работы и справочник кодов.",
+    solution: "Главный экран объединяет пять этапов регистрации, краткие пояснения к ним и отдельные разделы со статусами и типичными ошибками.",
+    quote: "Этапы регистрации и справка — в одном интерфейсе.",
+    features: [
+      "Идентификация пассажира и проверка документов",
+      "Нормы и оформление багажа",
+      "Выбор места и посадочный талон",
+      "Сквозной маршрут и справочник кодов",
+      "Раздел типичных ошибок",
+    ],
+    stack: [],
+    screens: [],
+    result: "Учебный проект. По скриншоту видны главная страница и структура учебных разделов; бизнес-результаты не заявлены.",
+    limitations: "Скриншот показывает учебный интерфейс; подключение к реальным системам авиакомпании не подтверждено.",
+  },
   {
     slug: "flora",
     kind: "site",

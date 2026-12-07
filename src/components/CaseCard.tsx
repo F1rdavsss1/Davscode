@@ -9,10 +9,11 @@ export function CaseCard({ item, headingLevel = "h3" }: { item: CaseStudy; headi
   return (
     <article className="work">
       <TrackedLink href={href} className="work__cover" event="click_project" eventParams={{ slug: item.slug }} tabIndex={-1} aria-hidden="true">
-        <CaseCover variant={item.cover} />
+        <CaseCover variant={item.cover} image={item.image} />
       </TrackedLink>
       <div className="work__tag eyebrow">
-        {CASE_KIND_LABELS[item.kind]} {item.concept && <span>· Концепт</span>}
+        {CASE_KIND_LABELS[item.kind]}
+        {(item.concept || item.status) && <span>· {item.concept ? "Концепт" : item.status}</span>}
       </div>
       <Heading className="h3">
         <TrackedLink href={href} event="click_project" eventParams={{ slug: item.slug }}>

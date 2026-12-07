@@ -7,6 +7,14 @@ import { TrackedLink } from "./Tracked";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -20,7 +28,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="header">
+    <header className={`header${scrolled ? " header--scrolled" : ""}`}>
       <div className="container header__inner">
         <Link href="/" className="logo" aria-label="DavsCode — на главную" onClick={() => setOpen(false)}>
           DAVS<span>/</span>CODE
@@ -57,7 +65,7 @@ export function Header() {
       {open && (
         <nav id="mobile-menu" className="mobile-menu" aria-label="Мобильная навигация">
           {nav.map((item, i) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            <Link key={item.href} href={item.href} onClick={() => setOpen(false)} style={{ "--i": i } as React.CSSProperties}>
               {item.label}
               <span>0{i + 1}</span>
             </Link>

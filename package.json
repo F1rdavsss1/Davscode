@@ -13,7 +13,7 @@
     "bot:dev": "node scripts/bot-dev.mjs"
   },
   "dependencies": {
-    "next": "^16.4.3",
+    "next": "^16.4.6",
     "postgres": "^4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

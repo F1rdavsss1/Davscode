@@ -46,7 +46,11 @@ export default async function CasePage({ params }: Props) {
 
         <div className="case__tags">
           <span className="chip">{CASE_KIND_LABELS[item.kind]}</span>
-          {item.concept && <span className="chip chip--solid">Концепт · не реальный заказ</span>}
+          {item.concept ? (
+            <span className="chip chip--solid">Концепт · не реальный заказ</span>
+          ) : item.status ? (
+            <span className="chip chip--solid">{item.status}</span>
+          ) : null}
         </div>
         <h1 className="display">
           {item.title}
@@ -54,11 +58,11 @@ export default async function CasePage({ params }: Props) {
         </h1>
         <p className="case__summary">{item.summary}</p>
 
-        <div className="case__cover">
-          <CaseCover variant={item.cover} label="Обложка проекта" />
+        <div className="case__cover" data-reveal>
+          <CaseCover variant={item.cover} label="Обложка проекта" image={item.image} />
         </div>
 
-        <dl className="case__meta">
+        <dl className="case__meta" data-stagger>
           {[
             ["Тип", item.meta.type],
             ["Срок", item.meta.duration],
@@ -72,7 +76,7 @@ export default async function CasePage({ params }: Props) {
           ))}
         </dl>
 
-        <div className="case__blocks">
+        <div className="case__blocks" data-stagger>
           {blocks.map((b) => (
             <section key={b.n} className="case__block">
               <span className="case__block-num" aria-hidden="true">
@@ -86,9 +90,9 @@ export default async function CasePage({ params }: Props) {
           ))}
         </div>
 
-        <blockquote className="case__quote serif">{item.quote}</blockquote>
+        <blockquote className="case__quote serif" data-reveal>{item.quote}</blockquote>
 
-        <section className="case__section" aria-labelledby="features-title">
+        <section data-reveal className="case__section" aria-labelledby="features-title">
           <h2 id="features-title" className="eyebrow">
             04 — Функции
           </h2>
@@ -97,31 +101,35 @@ export default async function CasePage({ params }: Props) {
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <ul className="stack" aria-label="Технологии">
-            {item.stack.map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </ul>
+          {item.stack.length > 0 && (
+            <ul className="stack" aria-label="Технологии">
+              {item.stack.map((s) => (
+                <li key={s} className="chip">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
-        <section className="case__section" aria-labelledby="screens-title">
-          <h2 id="screens-title" className="eyebrow">
-            05 — Экраны
-          </h2>
-          <div className="screens">
-            {item.screens.map((s, i) => (
-              <figure key={s.caption} className="screen">
-                <figcaption>
-                  [Скриншот {i + 1}] {s.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        {item.screens.length > 0 && (
+          <section data-reveal className="case__section" aria-labelledby="screens-title">
+            <h2 id="screens-title" className="eyebrow">
+              05 — Экраны
+            </h2>
+            <div className="screens" data-stagger>
+              {item.screens.map((s, i) => (
+                <figure key={s.caption} className="screen">
+                  <figcaption>
+                    [Скриншот {i + 1}] {s.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
-        <section className="case__section case__result" aria-labelledby="result-title">
+        <section data-reveal className="case__section case__result" aria-labelledby="result-title">
           <h2 id="result-title" className="eyebrow">
             06 — Результат и выводы
           </h2>
@@ -129,7 +137,7 @@ export default async function CasePage({ params }: Props) {
           <p>Ограничения: {item.limitations}</p>
         </section>
 
-        <div className="similar">
+        <div className="similar" data-reveal>
           <h2>
             Нужно <span className="serif">похожее?</span>
           </h2>

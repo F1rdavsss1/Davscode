@@ -23,7 +23,7 @@ const urlButton = (text: string, path: string): InlineButton[] => {
   return url ? [{ text, url }] : [];
 };
 
-const KIND_TO_PROJECT: Record<CaseKind, ProjectType> = { site: "site", bot: "bot", automation: "automation" };
+const KIND_TO_PROJECT: Record<CaseKind, ProjectType> = { site: "site", bot: "bot", automation: "automation", portal: "site" };
 
 export function isProjectType(value: string): value is ProjectType {
   return (PROJECT_TYPES as readonly string[]).includes(value);
@@ -79,7 +79,8 @@ export function servicesScreen(): Screen {
 
 export function casesScreen(): Screen {
   const lines = cases.map(
-    (c) => `<b>${e(c.title)}</b> — ${e(c.name)}\n<i>${CASE_KIND_LABELS[c.kind]}${c.concept ? " · Концепт" : ""}</i>`,
+    (c) =>
+      `<b>${e(c.title)}</b> — ${e(c.name)}\n<i>${CASE_KIND_LABELS[c.kind]}${c.concept ? " · Концепт" : c.status ? ` · ${e(c.status)}` : ""}</i>`,
   );
   const hasConcepts = cases.some((c) => c.concept);
   const all = urlButton("Все работы на сайте", "/cases");
@@ -105,7 +106,7 @@ export function caseScreen(slug: string): Screen | null {
   return {
     text: [
       `<b>${e(c.title)}</b> — ${e(c.name)}`,
-      `<i>${CASE_KIND_LABELS[c.kind]}${c.concept ? " · Концепт, не реальный заказ" : ""} · ${e(c.meta.duration)}</i>`,
+      `<i>${CASE_KIND_LABELS[c.kind]}${c.concept ? " · Концепт, не реальный заказ" : c.status ? ` · ${e(c.status)}` : ""} · ${e(c.meta.duration)}</i>`,
       "",
       e(c.summary),
       "",

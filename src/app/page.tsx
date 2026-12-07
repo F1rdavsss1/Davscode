@@ -19,8 +19,9 @@ const marquee = ["Лендинги", "Сайты для бизнеса", "Telegr
 const steps = [
   { n: "I", title: "Заявка", text: "Вы описываете задачу и оставляете контакт." },
   { n: "II", title: "Бриф и предложение", text: "Уточняю требования, называю объём, срок и стоимость." },
-  { n: "III", title: "Прототип и разработка", text: "Согласуем структуру и ключевые решения, затем делаю." },
-  { n: "IV", title: "Запуск и поддержка", text: "Проверяем, передаю проект, обсуждаем сопровождение." },
+  { n: "III", title: "Договор и предоплата", text: "Фиксируем объём работ, сроки и стоимость до начала разработки." },
+  { n: "IV", title: "Разработка", text: "Согласуем структуру и ключевые решения, затем я собираю проект." },
+  { n: "V", title: "Запуск и поддержка", text: "Проверяем результат, передаю проект и обсуждаем сопровождение." },
 ];
 
 export default function HomePage() {
@@ -120,16 +121,16 @@ export default function HomePage() {
       </div>
 
       {/* 01 — Услуги */}
-      <section id="services" data-reveal className="section" aria-labelledby="services-title">
+      <section id="services" className="section" aria-labelledby="services-title">
         <div className="container">
-          <div className="section__head">
+          <div className="section__head" data-stagger>
             <p className="eyebrow">01 — Услуги</p>
             <h2 id="services-title" className="h2">
               Четыре формата <span className="serif accent">без лишнего</span>
             </h2>
             <p className="section__aside">Сложные интеграции и дополнительные требования оцениваются отдельно.</p>
           </div>
-          <div className="services">
+          <div className="services" data-stagger>
             {services.map((s, i) => (
               <article key={s.id} className={`service${s.featured ? " service--featured" : ""}`}>
                 <div className="service__top">
@@ -166,21 +167,21 @@ export default function HomePage() {
       </section>
 
       {/* 02 — Работы */}
-      <section id="works" data-reveal className="section section--flush-top" aria-labelledby="works-title">
+      <section id="works" className="section section--flush-top" aria-labelledby="works-title">
         <div className="container">
-          <div className="section__head">
+          <div className="section__head" data-stagger>
             <p className="eyebrow">02 — Работы</p>
             <h2 id="works-title" className="h2">
               Избранные <span className="serif accent">проекты</span>
             </h2>
             <div className="section__aside">
-              <p>Работы с меткой «Концепт» — демонстрационные, не коммерческие заказы.</p>
+              <p>Личные и учебные проекты показывают готовые интерфейсы; концепты отдельно отмечены.</p>
               <TrackedLink href="/cases" className="section__link" event="click_cta" eventParams={{ place: "all_works" }}>
                 Все работы <Arrow />
               </TrackedLink>
             </div>
           </div>
-          <div className="works">
+          <div className="works" data-stagger>
             {cases.slice(0, 9).map((c) => (
               <CaseCard key={c.slug} item={c} />
             ))}
@@ -189,15 +190,15 @@ export default function HomePage() {
       </section>
 
       {/* 03 — Как работаю */}
-      <section id="process" data-reveal className="section section--deep" aria-labelledby="process-title">
+      <section id="process" className="section section--deep" aria-labelledby="process-title">
         <div className="container">
-          <div className="section__head">
+          <div className="section__head" data-stagger>
             <p className="eyebrow">03 — Как работаю</p>
             <h2 id="process-title" className="h2">
-              Четыре шага <span className="serif accent">до запуска</span>
+              Пять шагов <span className="serif accent">до запуска</span>
             </h2>
           </div>
-          <ol className="steps">
+          <ol className="steps" data-stagger>
             {steps.map((s) => (
               <li key={s.n} className="step">
                 <div className="step__num" aria-hidden="true">
@@ -208,20 +209,20 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="steps-note">Сроки зависят от объёма, готовности материалов и скорости обратной связи.</p>
+          <p className="steps-note" data-reveal>Сроки зависят от объёма, готовности материалов и скорости обратной связи.</p>
         </div>
       </section>
 
       {/* 04 — FAQ */}
-      <section id="faq" data-reveal className="section" aria-labelledby="faq-title">
+      <section id="faq" className="section" aria-labelledby="faq-title">
         <div className="container faq">
-          <div className="stack-head">
+          <div className="stack-head" data-stagger>
             <p className="eyebrow">04 — FAQ</p>
             <h2 id="faq-title" className="h2">
               Вопросы
             </h2>
           </div>
-          <div className="faq__list">
+          <div className="faq__list" data-stagger>
             {faq.map((f, i) => (
               <details key={f.q} open={i === 0}>
                 <summary>{f.q}</summary>
@@ -235,21 +236,25 @@ export default function HomePage() {
       {/* 05 — Заявка */}
       <section id="brief" className="section section--deep" aria-labelledby="brief-title">
         <div className="container brief-wrap">
-          <div className="stack-head">
+          <div className="stack-head" data-stagger>
             <p className="eyebrow">05 — Заявка</p>
             <h2 id="brief-title" className="h2">
               Расскажите <span className="serif accent">о задаче</span>
             </h2>
             <p className="muted">Пять коротких шагов — около минуты.</p>
             <p className="muted small">{site.responseNote}</p>
+            <div className="brief-next" data-reveal>
+              <p className="eyebrow">После отправки</p>
+              <p>Уточним задачу и согласуем объём, сроки и стоимость до начала работ.</p>
+            </div>
           </div>
           <BriefForm botUrl={site.bot?.url ?? null} />
         </div>
       </section>
 
       {/* Контакты */}
-      <section id="contacts" data-reveal className="cta-final" aria-labelledby="cta-title">
-        <div className="container cta-final__grid">
+      <section id="contacts" className="cta-final" aria-labelledby="cta-title">
+        <div className="container cta-final__grid" data-stagger>
           <h2 id="cta-title" className="h2">
             Есть задача? <span className="serif accent">обсудим.</span>
           </h2>

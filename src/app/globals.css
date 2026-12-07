@@ -861,6 +861,11 @@ button {
   overflow: hidden;
 }
 
+.cover--journey,
+.cover--dcs {
+  background: var(--surface);
+}
+
 .cover--flora {
   background: var(--surface);
   display: grid;
@@ -971,8 +976,8 @@ button {
 /* ── Как работаю ────────────────────────────────────────────────── */
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .step {
@@ -1091,6 +1096,20 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 48px;
+}
+
+.brief-next {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.brief-next > p:last-child {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .brief {
@@ -1774,18 +1793,17 @@ textarea.input {
 }
 
 /* ── Доступность: уменьшение движения ──────────────────────────── */
+/* Не выключаем всё подряд: убираем сдвиги, масштаб и бесконечные анимации,
+   а мягкие проявления по прозрачности оставляем — они не вызывают укачивания. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  :root {
+    --shift: 0px;
   }
-  .marquee__track {
+  .marquee__track,
+  .hero-visual__ticket .status-dot {
     animation: none;
   }
 }
@@ -1878,24 +1896,195 @@ textarea.input {
 }
 
 /* ── Появление блоков при прокрутке (ТЗ 3.5) ───────────────────── */
-/* Скрываем только когда JS подключён (класс на <html>), иначе контент виден всегда. */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.45s var(--ease),
-    transform 0.45s var(--ease);
+/* Скрываем только когда JS подключён (класс на <html>), иначе контент виден всегда.
+   [data-reveal] — блок целиком, [data-stagger] — дочерние элементы по очереди (--i ставит Reveal.tsx). */
+:root {
+  --shift: 28px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.js-reveal [data-reveal].is-visible {
+.js-reveal [data-reveal],
+.js-reveal [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(var(--shift));
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js-reveal [data-reveal].is-visible,
+.js-reveal [data-stagger].is-visible > * {
   opacity: 1;
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .js-reveal [data-reveal] {
+/* ── Первый экран: последовательное появление ──────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift));
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero__grid > div:first-child > * {
+  animation: rise 0.9s var(--ease-out) both;
+}
+.hero__grid > div:first-child > :nth-child(1) { animation-delay: 0.05s; }
+.hero__grid > div:first-child > :nth-child(2) { animation-delay: 0.15s; }
+.hero__grid > div:first-child > :nth-child(3) { animation-delay: 0.3s; }
+.hero__grid > div:first-child > :nth-child(4) { animation-delay: 0.42s; }
+.hero__grid > div:first-child > :nth-child(5) { animation-delay: 0.54s; }
+
+.hero-visual {
+  animation: fade 1s 0.2s var(--ease-out) both;
+}
+
+.hero-visual__motto,
+.hero-visual__rule {
+  animation: rise 1s 0.6s var(--ease-out) both;
+}
+
+.hero-index li {
+  animation: rise 0.7s var(--ease-out) both;
+}
+.hero-index li:nth-child(2) { animation-delay: 0.08s; }
+.hero-index li:nth-child(3) { animation-delay: 0.16s; }
+.hero-index li:nth-child(4) { animation-delay: 0.24s; }
+
+/* Смена страницы. Только прозрачность: transform на обёртке сломал бы position: sticky/fixed внутри. */
+.page-enter {
+  animation: fade 0.5s var(--ease-out) both;
+}
+
+/* ── Шапка при прокрутке ───────────────────────────────────────── */
+.header {
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.header:not(.header--scrolled) {
+  border-bottom-color: transparent;
+}
+
+.header--scrolled {
+  background: rgba(28, 28, 30, 0.92);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+.nav a {
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mobile-menu {
+  animation: fade 0.25s var(--ease-out) both;
+}
+
+.mobile-menu a {
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 50ms + 60ms);
+}
+
+/* ── Карточки и кнопки ─────────────────────────────────────────── */
+.btn {
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.btn:active:not([disabled]) {
+  transform: scale(0.98);
+}
+
+.service {
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.4s var(--ease-out);
+}
+
+.service:not(.service--featured):hover {
+  background-color: var(--surface);
+}
+
+.work__cover {
+  transition: border-color 0.3s var(--ease);
+}
+
+.work:hover .work__cover {
+  border-color: var(--line-strong);
+}
+
+.work:hover .work__cover > * {
+  transform: scale(1.05);
+}
+
+.option:has(input:checked) {
+  animation: pop 0.3s var(--ease-out);
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(0.985);
+  }
+}
+
+/* ── Бриф: смена шага ──────────────────────────────────────────── */
+.brief__step--animate {
+  animation: step-in 0.5s var(--ease-out) both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--shift) * 0.8));
+  }
+}
+
+/* ── FAQ: плавное раскрытие (Chrome/Edge 131+, в остальных — как раньше) ── */
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.4s var(--ease-out),
+      opacity 0.4s var(--ease-out),
+      content-visibility 0.4s allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -1904,5 +2093,22 @@ textarea.input {
   .btn:hover .arrow,
   .work:hover .work__cover > * {
     transform: none;
+  }
+}
+
+/* Уменьшение движения — в самом конце, чтобы перекрыть эффекты выше. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual__sun,
+  .hero-visual__ticket,
+  .brief__step--animate {
+    animation-name: fade;
+  }
+  .btn:hover .arrow,
+  .work:hover .work__cover > *,
+  .btn:active:not([disabled]) {
+    transform: none;
+  }
+  .option:has(input:checked) {
+    animation: none;
   }
 }

@@ -262,6 +262,7 @@ export function BriefForm({ botUrl }: { botUrl: string | null }) {
   return (
     <form
       className="brief"
+      data-reveal
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
@@ -287,6 +288,8 @@ export function BriefForm({ botUrl }: { botUrl: string | null }) {
         <span style={{ width: `${progress}%` }} />
       </div>
 
+      {/* key={step} пересоздаёт блок шага — так срабатывает анимация смены шага. */}
+      <div key={step} className={`brief__step${moved ? " brief__step--animate" : ""}`}>
       <h3 className="brief__title" tabIndex={-1} ref={titleRef}>
         {STEPS[step].title[0]} <span className="serif accent">{STEPS[step].title[1]}</span>
       </h3>
@@ -413,6 +416,7 @@ export function BriefForm({ botUrl }: { botUrl: string | null }) {
           </div>
         </>
       )}
+      </div>
 
       {errors.form && (
         <div className="brief__alert" role="alert">

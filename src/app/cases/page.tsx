@@ -13,17 +13,17 @@ export default function CasesPage() {
   return (
     <section className="page">
       <div className="container">
-        <div className="section__head">
+        <div className="section__head" data-stagger>
           <p className="eyebrow">/cases</p>
           <h1 className="h2">
             Все <span className="serif accent">работы</span>
           </h1>
           <p className="section__aside">
-            Работы с меткой «Концепт» — демонстрационные, не коммерческие заказы. Для них описана реализованная функциональность, а не
-            бизнес-показатели.
+            Личные и учебные проекты описаны по видимым интерфейсам. Концепты отдельно отмечены; для них указана функциональность, а не
+            выдуманные бизнес-показатели.
           </p>
         </div>
-        <div className="works">
+        <div className="works" data-stagger>
           {cases.map((c) => (
             <CaseCard key={c.slug} item={c} headingLevel="h2" />
           ))}
